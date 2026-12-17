@@ -1,0 +1,43 @@
+/* Zone navigation and contextual photography, shared by both map pages. */
+.mapa-italia__filters{display:flex;flex-wrap:wrap;gap:9px;padding:0;margin:0 0 24px}
+.map-filter{flex:1 1 78px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 10px;border:1px solid #9caa98;border-radius:5px;background:var(--paper);color:var(--green-dark);font-size:.75rem;font-weight:650;box-shadow:0 2px 0 #17221d08;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.map-filter__indicator{width:7px;height:7px;border:1px solid currentColor;border-radius:50%;flex:0 0 7px;opacity:.65}
+.map-filter:hover{transform:translateY(-2px);background:#d9e4d5;color:var(--green-dark);border-color:var(--green)}
+.map-filter.is-active{background:var(--green-dark);border-color:var(--green-dark);color:#fff;box-shadow:0 5px 14px #073f3120}
+.map-filter.is-active .map-filter__indicator{background:#fff;opacity:1}
+.mapa-italia>.mapa-italia__hint{margin:19px 0 0;color:var(--green-dark);font-size:.65rem}
+.region-list[hidden]{display:none!important}
+.map-detail-column{align-self:stretch}
+.map-detail{margin:0;height:100%;display:flex;flex-direction:column}
+.map-detail__image{display:block;width:100%;height:490px;object-fit:cover;background:var(--paper-2);border-radius:0}
+.map-detail__caption{padding:28px 0 0;flex:1;min-height:170px}
+.map-detail .mapa-italia__info{padding:0;margin:0;border:0}
+.map-detail .mapa-italia__titulo{font-size:clamp(2.3rem,3.4vw,3.4rem);margin:0 0 16px}
+.map-detail .mapa-italia__texto{font-size:.94rem;line-height:1.8;min-height:3.6em;max-width:530px}
+.map-detail__credit{font-size:.65rem;line-height:1.7;margin-top:18px;color:var(--muted)}
+.map-detail__credit:empty{display:none}
+.map-detail__credit a{color:var(--muted);text-underline-offset:3px}
+@media(max-width:991.98px){.map-detail-column{margin-top:28px}.map-detail__image{height:400px}.map-detail__caption{min-height:150px}}
+@media(max-width:575.98px){.mapa-italia__filters{gap:8px;margin-bottom:20px}.map-filter{font-size:.73rem;min-height:48px;gap:7px}.map-detail-column{margin-top:24px}.map-detail__image{height:300px}.map-detail__caption{padding-top:23px;min-height:150px}.map-detail .mapa-italia__titulo{font-size:2.4rem}.map-detail .mapa-italia__texto{font-size:.88rem}.map-detail__credit{font-size:.64rem}}
+@media(prefers-reduced-motion:reduce){.map-filter{transition:none}.map-filter:hover{transform:none}}
+.map-gallery{min-width:0}
+.map-gallery__stage{position:relative;perspective:1100px;isolation:isolate;padding:14px 10px 18px 14px}
+.map-gallery__back{position:absolute;inset:21px 20px 23px 20px;padding:8px;background:#f7f4ed;transform:rotate(-4deg);box-shadow:0 12px 26px #17221d18;z-index:-1;overflow:hidden}
+.map-gallery__back img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.map-gallery__frame{position:relative;padding:8px;background:#f7f4ed;box-shadow:0 18px 35px #17221d24;transform:rotateX(var(--tilt-x,1deg)) rotateY(var(--tilt-y,-2deg)) translateZ(8px);transform-style:preserve-3d;transition:transform .2s ease-out}
+.map-gallery .map-detail__image{height:390px;object-fit:cover;display:block}
+.map-gallery__bar{display:flex;align-items:center;justify-content:space-between;padding:13px 10px 13px 14px}
+.map-gallery__count{font-size:.74rem;letter-spacing:.1em;color:var(--green-dark);font-weight:600}
+.map-gallery__arrows{display:flex;gap:10px}
+.gallery-arrow{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--green);border-radius:50%;background:transparent;color:var(--green-dark);font:400 1.6rem/1 Montserrat,sans-serif;transition:background .2s,color .2s}
+.gallery-arrow:hover{background:var(--green-dark);color:var(--paper)}.gallery-arrow:disabled{opacity:.4;cursor:default}
+.map-gallery__thumbs{display:flex;gap:10px;overflow-x:auto;max-width:100%;padding:5px 10px 12px 14px;scrollbar-width:thin;scrollbar-color:var(--green) var(--paper)}
+.gallery-thumb{display:block;flex:0 0 92px;width:92px;height:71px;border:2px solid transparent;border-radius:0;background:var(--paper-2);padding:3px;opacity:.75;transition:opacity .2s,border-color .2s}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover}.gallery-thumb:hover{opacity:1}.gallery-thumb[aria-pressed=true]{border-color:var(--green);opacity:1}
+.map-gallery__thumbs .gallery-thumb:focus-visible{outline-offset:1px}
+.map-detail__caption{padding-left:14px;padding-right:10px}
+@media(max-width:991.98px){.map-gallery .map-detail__image{height:420px}}
+@media(max-width:575.98px){.map-gallery__stage{padding:12px 10px 14px}.map-gallery__back{inset:19px 18px 19px;transform:rotate(-2deg)}.map-gallery__frame{transform:none;padding:6px}.map-gallery .map-detail__image{height:285px}.gallery-thumb{flex-basis:78px;width:78px;height:62px}.map-gallery__thumbs{gap:8px;padding-left:10px}.map-gallery__bar{padding-left:10px}.map-detail__caption{padding-left:10px}}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.map-gallery__frame{transform:none!important;transition:none}.gallery-arrow,.gallery-thumb{transition:none}}
+/* Both columns share their top edge; perspective begins only on pointer interaction. */
+@media(min-width:992px){.map-layout{align-items:flex-start!important}.map-layout .map-detail-column{margin-top:var(--bs-gutter-y)}.map-gallery__stage{padding-top:0}.map-gallery__frame{transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}.map-gallery__back{top:10px}}

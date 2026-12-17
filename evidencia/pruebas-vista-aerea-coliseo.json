@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-05T20:15:29.735Z",
+  "results": [
+    {
+      "name": "Vista aerea y descenso 320",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Vista aerea y descenso 390",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Vista aerea y descenso 768",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Vista aerea y descenso 1440",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Sin JavaScript: recreacion, titulo y enlace visibles",
+      "status": "APROBADO"
+    }
+  ]
+}

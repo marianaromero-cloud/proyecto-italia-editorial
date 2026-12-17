@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-05T20:01:54.708Z",
+  "results": [
+    {
+      "name": "Terreno y vegetacion con transparencia real",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Escena por scroll 320x640",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Escena por scroll 390x844",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Escena por scroll 768x1000",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Escena por scroll 1440x1000",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Sin JavaScript: titulo, texto y capas disponibles",
+      "status": "APROBADO"
+    }
+  ]
+}

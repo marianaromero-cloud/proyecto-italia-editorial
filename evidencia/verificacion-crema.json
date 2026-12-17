@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-05T15:43:53.434Z",
+  "results": [
+    {
+      "page": "index.html",
+      "width": 1440,
+      "color": "rgb(238, 233, 221)",
+      "header": "rgba(238, 233, 221, 0.96)",
+      "overflow": 0,
+      "status": "APROBADO"
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "color": "rgb(238, 233, 221)",
+      "header": "rgba(238, 233, 221, 0.96)",
+      "overflow": 0,
+      "status": "APROBADO"
+    },
+    {
+      "page": "index.html",
+      "check": "contraste axe",
+      "status": "APROBADO"
+    },
+    {
+      "page": "html/pagina1.html",
+      "width": 1440,
+      "color": "rgb(238, 233, 221)",
+      "header": "rgba(238, 233, 221, 0.96)",
+      "overflow": 0,
+      "status": "APROBADO"
+    },
+    {
+      "page": "html/pagina1.html",
+      "width": 390,
+      "color": "rgb(238, 233, 221)",
+      "header": "rgba(238, 233, 221, 0.96)",
+      "overflow": 0,
+      "status": "APROBADO"
+    },
+    {
+      "page": "html/pagina1.html",
+      "check": "contraste axe",
+      "status": "APROBADO"
+    },
+    {
+      "page": "html/pagina2.html",
+      "width": 1440,
+      "color": "rgb(238, 233, 221)",
+      "header": "rgba(238, 233, 221, 0.96)",
+      "overflow": 0,
+      "status": "APROBADO"
+    },
+    {
+      "page": "html/pagina2.html",
+      "width": 390,
+      "color": "rgb(238, 233, 221)",
+      "header": "rgba(238, 233, 221, 0.96)",
+      "overflow": 0,
+      "status": "APROBADO"
+    },
+    {
+      "page": "html/pagina2.html",
+      "check": "contraste axe",
+      "status": "APROBADO"
+    },
+    {
+      "page": "html/pagina3.html",
+      "width": 1440,
+      "color": "rgb(238, 233, 221)",
+      "header": "rgba(238, 233, 221, 0.96)",
+      "overflow": 0,
+      "status": "APROBADO"
+    },
+    {
+      "page": "html/pagina3.html",
+      "width": 390,
+      "color": "rgb(238, 233, 221)",
+      "header": "rgba(238, 233, 221, 0.96)",
+      "overflow": 0,
+      "status": "APROBADO"
+    },
+    {
+      "page": "html/pagina3.html",
+      "check": "contraste axe",
+      "status": "APROBADO"
+    }
+  ]
+}

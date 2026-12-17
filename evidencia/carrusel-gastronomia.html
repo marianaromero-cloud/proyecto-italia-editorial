@@ -1,0 +1,51 @@
+    <section class="py-5 food-section" id="platos">
+      <div class="container">
+        <span class="accent-line accent-line--green" aria-hidden="true"></span>
+        <p class="food-kicker">¿Qué se come en cada región?</p>
+        <div class="food-heading">
+          <h2>Platos destacados</h2>
+          <div>
+            <p>Algunos clásicos que representan la cocina italiana en el mundo.</p>
+            <p>Un recorrido rápido por los sabores del norte, el centro, el sur y las islas.</p>
+          </div>
+        </div>
+        <div id="platosCarousel" class="carousel slide food-carousel" role="region" aria-roledescription="carrusel" aria-label="Platos de Italia" data-bs-interval="false" tabindex="0">
+          <div class="carousel-indicators food-carousel__tabs" role="group" aria-label="Elegir un plato">
+            <button type="button" data-bs-target="#platosCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Ver Risotto">Risotto</button>
+            <button type="button" data-bs-target="#platosCarousel" data-bs-slide-to="1" aria-label="Ver Lasagna">Lasagna</button>
+            <button type="button" data-bs-target="#platosCarousel" data-bs-slide-to="2" aria-label="Ver Pizza napolitana">Pizza napolitana</button>
+            <button type="button" data-bs-target="#platosCarousel" data-bs-slide-to="3" aria-label="Ver Arancini">Arancini</button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active" role="group" aria-roledescription="diapositiva" aria-label="1 de 4">
+              <div class="dish-slide">
+                <div class="dish-art"><img class="dish-cutout" src="../imgs/plato-risotto-uniforme.webp" alt="Plato de risotto cremoso" width="850" height="850" draggable="false"></div>
+                <div class="dish-copy"><span class="dish-number" aria-hidden="true">01</span><h3>Risotto</h3><p>Arroz cremoso típico del norte, con caldo y ingredientes locales.</p><div class="dish-recipe"><h4>La receta, en pocas palabras</h4><p><strong>Ingredientes</strong> <span class="recipe-mark">Arroz arborio</span>, caldo caliente, cebolla, azafrán, manteca y parmesano.</p><p><strong>Preparación</strong> Rehogá la cebolla, tostá el arroz y sumá el caldo <span class="recipe-mark">de a poco</span>, revolviendo. Añadí el azafrán y terminá con manteca y parmesano.</p></div></div>
+              </div>
+            </div>
+            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="2 de 4">
+              <div class="dish-slide">
+                <div class="dish-art"><img class="dish-cutout" src="../imgs/plato-lasagna-uniforme.webp" alt="Porción de lasagna con salsa y queso gratinado" width="850" height="850" draggable="false"></div>
+                <div class="dish-copy"><span class="dish-number" aria-hidden="true">02</span><h3>Lasagna</h3><p>Capas de pasta, salsa y queso: un clásico de la mesa familiar.</p><div class="dish-recipe"><h4>La receta, en pocas palabras</h4><p><strong>Ingredientes</strong> Láminas de pasta, ragú de carne, <span class="recipe-mark">bechamel</span> y parmesano.</p><p><strong>Preparación</strong> Alterná <span class="recipe-mark">capas de pasta</span>, ragú y <span class="recipe-mark">bechamel</span>. Cubrí con parmesano y horneá hasta que la pasta esté tierna y la superficie dorada.</p></div></div>
+              </div>
+            </div>
+            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="3 de 4">
+              <div class="dish-slide">
+                <div class="dish-art"><img class="dish-cutout" src="../imgs/plato-pizza-uniforme.webp" alt="Pizza napolitana con tomate, mozzarella y albahaca" width="850" height="850" draggable="false"></div>
+                <div class="dish-copy"><span class="dish-number" aria-hidden="true">03</span><h3>Pizza napolitana</h3><p>Masa fina, tomate y mozzarella: el sabor más famoso de Italia.</p><div class="dish-recipe"><h4>La receta, en pocas palabras</h4><p><strong>Ingredientes</strong> Masa de pizza fermentada, tomate, <span class="recipe-mark">mozzarella</span>, <span class="recipe-mark">albahaca</span> y aceite de oliva.</p><p><strong>Preparación</strong> Estirá la masa dejando <span class="recipe-mark">un borde</span> más grueso. Agregá tomate y <span class="recipe-mark">mozzarella</span>, horneá a temperatura máxima y terminá con <span class="recipe-mark">albahaca</span> y oliva.</p></div></div>
+              </div>
+            </div>
+            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="4 de 4">
+              <div class="dish-slide">
+                <div class="dish-art"><img class="dish-cutout" src="../imgs/plato-arancini-uniforme.webp" alt="Arancini dorados con relleno de arroz visible" width="850" height="850" draggable="false"></div>
+                <div class="dish-copy"><span class="dish-number" aria-hidden="true">04</span><h3>Arancini</h3><p>Croquetas de arroz rellenas, típicas de Sicilia.</p><div class="dish-recipe"><h4>La receta, en pocas palabras</h4><p><strong>Ingredientes</strong> Arroz cocido y frío, ragú, <span class="recipe-mark">mozzarella</span>, huevo y <span class="recipe-mark">pan rallado</span>.</p><p><strong>Preparación</strong> Formá bolas de arroz con ragú y <span class="recipe-mark">mozzarella</span> en el centro. Pasalas por huevo y <span class="recipe-mark">pan rallado</span>, y freí hasta dorar y calentar bien el relleno.</p></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="food-carousel__controls">
+            <span class="dish-swipe-hint">Deslizá para cambiar de plato</span><output class="food-carousel__count" aria-live="polite" aria-atomic="true">01 / 04</output>
+          </div>
+        </div>
+      </div>
+    </section>
+

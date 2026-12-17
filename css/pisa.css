@@ -1,0 +1,23 @@
+.pisa-feature [hidden]{display:none!important}
+.pisa-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,90px);align-items:center}
+.pisa-copy{grid-column:2;grid-row:1}
+.pisa-copy h2{font-size:clamp(2.6rem,4.3vw,4.5rem);max-width:600px}
+.pisa-copy p{max-width:510px;font-size:.95rem;line-height:1.9;margin-bottom:20px}
+.pisa-drawing{grid-column:1;grid-row:1;margin:0;min-width:0}
+.pisa-stage{background:var(--paper-2);border:1px solid var(--line);padding:18px 30px 4px}
+.pisa-stage>img,.pisa-stage>svg{display:block;width:100%;height:auto;aspect-ratio:520/660;max-width:470px;margin:auto}
+.pisa-stage>svg{cursor:grab;touch-action:pan-y;outline:none}
+.pisa-stage>svg:active{cursor:grabbing}
+.pisa-stage>svg:focus-visible{outline:3px solid var(--green);outline-offset:5px}
+.pisa-drawing figcaption{text-align:center;padding-top:22px}
+.pisa-drawing h3{font-size:1.6rem;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.pisa-location{font-size:.73rem;letter-spacing:.08em;color:var(--muted);margin-bottom:18px}
+.pisa-controls{display:flex;justify-content:center;align-items:center;gap:12px}
+.pisa-controls button{min-height:46px;border:1px solid var(--green);background:transparent;color:var(--green-dark);transition:background .2s,color .2s}
+.pisa-controls button:hover{background:var(--green-dark);color:var(--paper)}
+.pisa-arrow{width:46px;display:grid;place-items:center;border-radius:50%;font:400 1.6rem/1 Montserrat,sans-serif}
+.pisa-reset{padding:11px 17px;font:600 .73rem/1.5 Montserrat,sans-serif;border-radius:3px}
+.pisa-hint{font-size:.72rem;text-align:center;line-height:1.7;margin:16px 0 0;color:var(--muted)}
+@media(max-width:991.98px){.pisa-layout{gap:32px}.pisa-stage{padding:16px 15px 4px}.pisa-copy h2{font-size:2.7rem}.pisa-copy p{font-size:.88rem}}
+@media(max-width:575.98px){.pisa-layout{grid-template-columns:1fr;gap:25px}.pisa-copy{grid-column:1;grid-row:1}.pisa-drawing{grid-column:1;grid-row:2}.pisa-copy h2{font-size:2.6rem}.pisa-copy p{font-size:.88rem}.pisa-stage{padding:16px 12px 0}.pisa-drawing h3{font-size:1.35rem}.pisa-reset{padding:11px 12px;font-size:.7rem}.pisa-controls{gap:10px}.pisa-hint{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.pisa-controls button{transition:none}}

@@ -1,0 +1,33 @@
+﻿.hero.hero-history{padding:16px 0 55px!important}
+.colosseum-journey{position:relative}
+.colosseum-journey[data-parallax-ready=true]{height:175svh}
+.history-panorama.colosseum-scene{height:min(820px,calc(100svh - var(--scene-header,90px) - 24px));min-height:570px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#a8c8de,#eedbc4);perspective:1400px}
+.colosseum-journey[data-parallax-ready=true] .colosseum-scene{position:sticky;top:calc(var(--scene-header,90px) + 12px)}
+.colosseum-scene .colosseum-layer{position:absolute;display:block;max-width:none;pointer-events:none;user-select:none;transition:none;transform:translate3d(0,0,0)}
+.colosseum-scene .colosseum-sky{inset:-8%;width:116%;height:116%;object-fit:cover;object-position:center;z-index:0}
+.colosseum-scene .colosseum-clouds{left:-8%;top:-18%;width:116%;height:95%;object-fit:contain;object-position:center top;opacity:.5;z-index:5}
+.colosseum-scene .colosseum-ground{left:-5%;bottom:-2%;width:110%;height:100%;background:linear-gradient(180deg,transparent 40%,#e0d5bd88 62%,#c6b69a);z-index:10}
+.colosseum-scene .colosseum-monument{left:9%;bottom:11%;width:82%;height:70%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 9px 12px #493c2826);z-index:20;transform-origin:50% 85%}
+.colosseum-title{position:absolute;left:6%;right:6%;top:6%;z-index:30;transform-origin:left top}
+.hero-history .colosseum-title h1{font-size:clamp(3.7rem,7.5vw,7.2rem);line-height:.98;max-width:990px;margin:0;color:#122e24;text-shadow:0 1px 16px #f3ecdd55}
+.hero-history .colosseum-title .accent-line{margin-bottom:20px}
+.colosseum-scene .colosseum-clouds-front{left:-13%;top:-55%;width:126%;height:110%;object-fit:contain;object-position:center top;opacity:.68;z-index:35}
+.colosseum-scene .colosseum-foreground{left:-8%;bottom:-5%;width:116%;height:100%;object-fit:fill;z-index:40}
+.colosseum-intro{position:absolute;left:6%;bottom:5%;z-index:50;max-width:445px;padding:20px 24px;background:#eee9dded;backdrop-filter:blur(8px)}
+.colosseum-intro .lead{font-size:.88rem;line-height:1.85;margin:0 0 16px;color:var(--green-dark)}
+.colosseum-intro .btn{padding:12px 18px;font-size:.76rem}
+.colosseum-scene.colosseum-fallback .colosseum-monument{inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:1}
+@media(max-width:991.98px){.hero-history .colosseum-title h1{font-size:clamp(3.6rem,8vw,6rem)}.colosseum-intro{max-width:390px}.colosseum-scene .colosseum-monument{left:5%;width:90%;bottom:22%;height:60%}}
+@media(max-width:575.98px){.hero.hero-history{padding:10px 0 35px!important}.colosseum-journey[data-parallax-ready=true]{height:170svh}.history-panorama.colosseum-scene{height:min(760px,calc(100svh - var(--scene-header,80px) - 24px));min-height:0}.colosseum-title{top:5%;left:6%;right:6%}.hero-history .colosseum-title h1{font-size:clamp(2.6rem,10.5vw,3.7rem);line-height:1.03}.hero-history .colosseum-title .accent-line{margin-bottom:17px}.colosseum-scene .colosseum-monument{left:-2%;width:104%;height:64%;bottom:28%}.colosseum-scene .colosseum-clouds{width:150%;left:-25%;height:75%;top:-8%}.colosseum-scene .colosseum-clouds-front{width:160%;left:-30%;top:-45%;height:95%}.colosseum-intro{left:6%;right:6%;bottom:4%;max-width:none;padding:17px}.colosseum-intro .lead{font-size:.77rem;line-height:1.8;margin-bottom:13px}.colosseum-intro .btn{width:100%;font-size:.72rem;padding:12px 8px}.colosseum-scene .colosseum-ground{width:110%;left:-5%;height:100%}.colosseum-scene .colosseum-foreground{width:110%;left:-5%;height:42%;object-fit:fill;object-position:center bottom}}
+@media(max-height:700px) and (min-width:576px){.history-panorama.colosseum-scene{min-height:500px}.hero-history .colosseum-title h1{font-size:4rem}.colosseum-intro{max-width:410px;padding:14px 18px}.colosseum-intro .lead{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.colosseum-journey[data-parallax-ready=true]{height:auto}.colosseum-journey[data-parallax-ready=true] .colosseum-scene{position:relative;top:auto}.colosseum-scene .colosseum-layer,.colosseum-title{transform:none!important}.colosseum-scene .colosseum-clouds-front{opacity:.25}}
+
+@media(max-width:575.98px) and (max-height:700px){.colosseum-scene .colosseum-monument{bottom:32%}.colosseum-intro{padding:12px}.colosseum-intro .lead{font-size:.72rem;line-height:1.7;margin-bottom:9px}.colosseum-intro .btn{padding:10px 5px}}
+
+.colosseum-scene .colosseum-real-view{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform-origin:53% 68%;z-index:1}
+.colosseum-title::before{content:"";position:absolute;inset:-60px -30px -30px -60px;background:radial-gradient(ellipse at top left,#071e2d99,transparent 78%);z-index:-1;pointer-events:none}
+.hero-history .colosseum-title h1{color:var(--paper);text-shadow:0 2px 18px #071e2dc4;font-size:clamp(3.5rem,6.8vw,6.7rem)}
+.colosseum-scene .colosseum-clouds-front{opacity:.42}
+@media(max-width:575.98px){.colosseum-scene .colosseum-real-view{object-position:30% 52%;transform-origin:40% 65%}.hero-history .colosseum-title h1{font-size:clamp(2.6rem,10.5vw,3.7rem)}}
+
+.colosseum-title .title-mask{overflow:visible}.hero-history .colosseum-title h1{text-shadow:0 2px 8px #071e2d99}

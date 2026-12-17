@@ -1,0 +1,261 @@
+{
+  "date": "2026-11-05T18:43:27.597Z",
+  "results": [
+    {
+      "page": "index.html",
+      "width": 1440,
+      "status": "APROBADO",
+      "layout": {
+        "hero": {
+          "x": 0,
+          "y": 107.71875,
+          "w": 1440,
+          "h": 815.09375,
+          "bottom": 922.8125
+        },
+        "title": {
+          "x": 72,
+          "y": 170.71875,
+          "w": 728.546875,
+          "h": 229.09375,
+          "bottom": 399.8125
+        },
+        "image": {
+          "x": 72,
+          "y": 437.8125,
+          "w": 1296,
+          "h": 420,
+          "bottom": 857.8125
+        },
+        "mosaic": null,
+        "mosaicImages": 0,
+        "overlay": null,
+        "overflow": 0
+      }
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "status": "APROBADO",
+      "layout": {
+        "hero": {
+          "x": 0,
+          "y": 83.4375,
+          "w": 390,
+          "h": 689.578125,
+          "bottom": 773.015625
+        },
+        "title": {
+          "x": 22,
+          "y": 126.4375,
+          "w": 346,
+          "h": 104.4375,
+          "bottom": 230.875
+        },
+        "image": {
+          "x": 22,
+          "y": 448.015625,
+          "w": 346,
+          "h": 290,
+          "bottom": 738.015625
+        },
+        "mosaic": null,
+        "mosaicImages": 0,
+        "overlay": null,
+        "overflow": 0
+      }
+    },
+    {
+      "page": "html/pagina1.html",
+      "width": 1440,
+      "status": "APROBADO",
+      "layout": {
+        "hero": {
+          "x": 72,
+          "y": 129.71875,
+          "w": 1296,
+          "h": 678.78125,
+          "bottom": 808.5
+        },
+        "title": {
+          "x": 144,
+          "y": 360.71875,
+          "w": 780,
+          "h": 198.40625,
+          "bottom": 559.125
+        },
+        "image": {
+          "x": 72,
+          "y": 129.71875,
+          "w": 1296,
+          "h": 678.78125,
+          "bottom": 808.5
+        },
+        "mosaic": null,
+        "mosaicImages": 0,
+        "overlay": "linear-gradient(90deg, rgba(4, 23, 19, 0.9), rgba(4, 23, 19, 0.65) 50%, rgba(4, 23, 19, 0.18))",
+        "overflow": 0
+      }
+    },
+    {
+      "page": "html/pagina1.html",
+      "width": 390,
+      "status": "APROBADO",
+      "layout": {
+        "hero": {
+          "x": 16,
+          "y": 95.4375,
+          "w": 358,
+          "h": 620,
+          "bottom": 715.4375
+        },
+        "title": {
+          "x": 38,
+          "y": 336.390625,
+          "w": 314,
+          "h": 155.015625,
+          "bottom": 491.40625
+        },
+        "image": {
+          "x": 16,
+          "y": 95.4375,
+          "w": 358,
+          "h": 620,
+          "bottom": 715.4375
+        },
+        "mosaic": null,
+        "mosaicImages": 0,
+        "overlay": "linear-gradient(90deg, rgba(4, 23, 19, 0.89), rgba(4, 23, 19, 0.7))",
+        "overflow": 0
+      }
+    },
+    {
+      "page": "html/pagina2.html",
+      "width": 1440,
+      "status": "APROBADO",
+      "layout": {
+        "hero": {
+          "x": 0,
+          "y": 107.71875,
+          "w": 1440,
+          "h": 926.671875,
+          "bottom": 1034.390625
+        },
+        "title": {
+          "x": 270,
+          "y": 180.71875,
+          "w": 900,
+          "h": 117.515625,
+          "bottom": 298.234375
+        },
+        "image": {
+          "x": 72,
+          "y": 542.390625,
+          "w": 1296,
+          "h": 432,
+          "bottom": 974.390625
+        },
+        "mosaic": null,
+        "mosaicImages": 0,
+        "overlay": null,
+        "overflow": 0
+      }
+    },
+    {
+      "page": "html/pagina2.html",
+      "width": 390,
+      "status": "APROBADO",
+      "layout": {
+        "hero": {
+          "x": 0,
+          "y": 83.4375,
+          "w": 390,
+          "h": 670.234375,
+          "bottom": 753.671875
+        },
+        "title": {
+          "x": 22,
+          "y": 135.4375,
+          "w": 346,
+          "h": 112.4375,
+          "bottom": 247.875
+        },
+        "image": {
+          "x": 22,
+          "y": 488.015625,
+          "w": 346,
+          "h": 230.65625,
+          "bottom": 718.671875
+        },
+        "mosaic": null,
+        "mosaicImages": 0,
+        "overlay": null,
+        "overflow": 0
+      }
+    },
+    {
+      "page": "html/pagina3.html",
+      "width": 1440,
+      "status": "APROBADO",
+      "layout": {
+        "hero": {
+          "x": 0,
+          "y": 107.71875,
+          "w": 1440,
+          "h": 835,
+          "bottom": 942.71875
+        },
+        "title": {
+          "x": 154,
+          "y": 529.65625,
+          "w": 496,
+          "h": 158.71875,
+          "bottom": 688.375
+        },
+        "image": {
+          "x": 72,
+          "y": 132.71875,
+          "w": 1296,
+          "h": 710,
+          "bottom": 842.71875
+        },
+        "mosaic": null,
+        "mosaicImages": 0,
+        "overlay": null,
+        "overflow": 0
+      }
+    },
+    {
+      "page": "html/pagina3.html",
+      "width": 390,
+      "status": "APROBADO",
+      "layout": {
+        "hero": {
+          "x": 0,
+          "y": 83.4375,
+          "w": 390,
+          "h": 755.625,
+          "bottom": 839.0625
+        },
+        "title": {
+          "x": 56,
+          "y": 506.4375,
+          "w": 278,
+          "h": 95.59375,
+          "bottom": 602.03125
+        },
+        "image": {
+          "x": 22,
+          "y": 98.4375,
+          "w": 346,
+          "h": 400,
+          "bottom": 498.4375
+        },
+        "mosaic": null,
+        "mosaicImages": 0,
+        "overlay": null,
+        "overflow": 0
+      }
+    }
+  ]
+}

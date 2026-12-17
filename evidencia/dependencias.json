@@ -1,0 +1,10 @@
+{
+ "carpeta": "D:\\Escritorio\\works\\proyectos\\proyecto-italia-editorial",
+ "fecha": "2026-11-05T20:35:32.931Z",
+ "paquetes": [],
+ "conteo": {},
+ "hallazgos": [],
+ "noProbado": [
+  "Semgrep: Fatal error: exception Failure: ca_certs_iter_on_anchors: CertOpenSystemStore returned NULL\r\nRaised at Stdlib.failwith in file \"stdlib.ml\", line 29, characters 17-33\r\nCalled from CamlinternalLazy.do_f"
+ ]
+}

@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coliseo en tinta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=Titillium+Web:wght@400;600&display=swap">
+<style>
+  :root {
+    --fondo: #f7f6f2; --tinta: #1c2530; --suave: #5b6570; --borde: #cdcac1;
+    --rosso: #b4372e; --verde: #2d6a4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo: #1c2229; --tinta: #e8e5dd; --suave: #9ba4ad; --borde: #333d47; --rosso: #ec7f74; --verde: #74c39c; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px; background: var(--fondo); color: var(--tinta);
+    font-family: 'Titillium Web', system-ui, sans-serif;
+  }
+  .lamina { max-width: 1200px; margin: 0 auto; display: grid; gap: 16px; }
+  .barra { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+  .grupo { display: flex; flex-wrap: wrap; gap: 6px; }
+  button {
+    font: inherit; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--tinta); background: transparent; color: var(--tinta);
+  }
+  button:hover, button[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); }
+  button:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+
+  /* El dibujo: todo trazo, sin relleno, para que Vivus lo pueda animar */
+  #coliseo { display: block; width: 100%; height: auto; }
+  #coliseo path { fill: none; stroke: var(--tinta); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  #coliseo .fino { stroke-width: 1; stroke: var(--suave); }
+  #coliseo .rojo { stroke: var(--rosso); }
+  #coliseo .verde { stroke: var(--verde); }
+  /* Cuando arrancan a moverse, cuerpos y motoneta tapan lo que pasa por detrás */
+  #coliseo.con-relleno .tapa { fill: var(--fondo); }
+
+  .pie { margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 1.15rem; }
+</style>
+</head>
+<body>
+<section class="lamina">
+  <div class="barra">
+    <div class="grupo" role="group" aria-label="Modo de dibujo">
+      <button type="button" data-modo="oneByOne" aria-pressed="true">Uno por uno</button>
+      <button type="button" data-modo="delayed" aria-pressed="false">Escalonado</button>
+      <button type="button" data-modo="sync" aria-pressed="false">Todo junto</button>
+    </div>
+    <div class="grupo">
+      <button type="button" id="borrar">Borrar</button>
+      <button type="button" id="dibujar">Volver a dibujar</button>
+    </div>
+  </div>
+
+  <svg id="coliseo" viewBox="-360 50 1460 625" role="img" aria-label="Lámina de líneas del Coliseo de Roma con el Arco de Constantino, pinos y una plaza con un centurión, turistas, una motoneta y palomas"></svg>
+
+  <p class="pie">Amphitheatrum Flavium, Roma · 70–80 d.C.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/vivus@0.4.6/dist/vivus.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script>
+const movimientoReducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Lámina del Coliseo (fachada norte) ----------
+const svg = document.querySelector('#coliseo');
+const NS = 'http://www.w3.org/2000/svg';
+let lienzo = svg;              // dónde se agregan los trazos (a veces, un grupo recortado)
+const d = (str, clase) => {
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', str);
+  if (clase) p.setAttribute('class', clase);
+  lienzo.appendChild(p);
+  return p;
+};
+
+// La fachada es curva: repartimos las arcadas sobre un arco para que se acorten hacia los bordes
+const ARCOS = 13;
+const xs = [];
+for (let i = 0; i <= ARCOS; i++) {
+  const t = (-70 + (140 / ARCOS) * i) * Math.PI / 180;
+  xs.push(500 + 430 * Math.sin(t));
+}
+const escorzo = (i) => Math.cos((-70 + (140 / ARCOS) * i) * Math.PI / 180);
+
+const SUELO = 452;
+const PISOS = [               // base, tope del orden, tipo de columna
+  { yb: 438, yt: 336, orden: 'toscana' },
+  { yb: 326, yt: 238, orden: 'jonica' },
+  { yb: 229, yt: 145, orden: 'corintia' },
+];
+const ATICO = { yb: 136, yt: 74 };
+const RUINA = 10;             // desde esta arcada falta el anillo exterior arriba del 2º piso
+
+// Borde quebrado del anillo exterior: escalones irregulares desde el ático hasta el 2º piso
+const xr = xs[RUINA], xr1 = xs[RUINA + 1], xf = xs[ARCOS];
+const QUIEBRE = [
+  [xr + 3, 66], [xr + 3, 80], [xr + 6, 85], [xr + 4, 95],
+  [xr + 15, 97], [xr + 14, 105], [xr + 18, 112], [xr + 16, 125], [xr + 19, 136],
+  [xr + 28, 140], [xr + 31, 152], [xr + 29, 165], [xr + 33, 174],
+  [xr + 42, 178], [xr + 44, 196], [xr + 41, 210], [xr + 46, 229],
+  [xr1 + 6, 231], [xr1 + 11, 238],
+];
+// El 3er piso y el ático se dibujan completos y se recortan con esa forma
+{
+  const defs = document.createElementNS(NS, 'defs');
+  const clip = document.createElementNS(NS, 'clipPath');
+  clip.setAttribute('id', 'rotura');
+  const forma = document.createElementNS(NS, 'path');
+  forma.setAttribute('d', `M-400 0 H${QUIEBRE[0][0]} ` + QUIEBRE.map(([x, y]) => `L${x} ${y}`).join(' ') + ` V700 H-400 Z`);
+  forma.setAttribute('data-ignore', 'true');   // Vivus no la anima: es solo un molde
+  clip.appendChild(forma);
+  defs.appendChild(clip);
+  svg.appendChild(defs);
+}
+const recortado = document.createElementNS(NS, 'g');
+recortado.setAttribute('clip-path', 'url(#rotura)');
+
+// Suelo y escalones
+d(`M-350 ${SUELO} H1090`);
+d(`M${xs[0] - 6} ${SUELO - 7} H${xs[ARCOS] + 6} M${xs[0]} ${PISOS[0].yb} H${xs[ARCOS]}`, 'fino');
+
+PISOS.forEach((piso, nivel) => {
+  const alto = piso.yb - piso.yt;
+  const radio = (xs[7] - xs[6]) * 0.31;   // radio de los arcos centrales
+  const ultimo = nivel === 2 ? RUINA + 2 : ARCOS;
+  if (nivel === 2) { svg.appendChild(recortado); lienzo = recortado; }
+
+  // Entablamento (cornisa sobre cada piso)
+  d(`M${xs[0]} ${piso.yt} H${xs[ultimo]} M${xs[0]} ${piso.yt - 9} H${xs[ultimo]}`);
+
+  for (let i = 0; i < ultimo; i++) {
+    const a = xs[i], b = xs[i + 1], w = b - a;
+    const izq = a + w * 0.19, der = b - w * 0.19;
+    const rx = (der - izq) / 2;
+    const clave = piso.yt + 12;
+    const arranque = clave + radio;
+    const piePuerta = nivel === 0 ? piso.yb : piso.yb - 12;   // pretil en los pisos altos
+
+    // Arco con su arquivolta
+    d(`M${izq} ${piePuerta} V${arranque} A${rx} ${radio} 0 0 1 ${der} ${arranque} V${piePuerta}`);
+    d(`M${izq - 3} ${arranque} A${rx + 3} ${radio + 3} 0 0 1 ${der + 3} ${arranque}`, 'fino');
+    if (nivel > 0) d(`M${izq} ${piePuerta} H${der}`, 'fino');
+  }
+
+  // Medias columnas sobre los pilares, con su capitel
+  for (let i = 0; i <= ultimo; i++) {
+    const x = xs[i], e = escorzo(i);
+    const col = 6.5 * e;
+    d(`M${x - col} ${piso.yb} V${piso.yt + 6} M${x + col} ${piso.yb} V${piso.yt + 6}`);
+    const cap = piso.orden === 'toscana' ? 3 : piso.orden === 'jonica' ? 5 : 7;
+    d(`M${x - col - cap * e} ${piso.yt + 6} H${x + col + cap * e} M${x - col - 2 * e} ${piso.yb - 3} H${x + col + 2 * e}`, 'fino');
+    if (piso.orden === 'jonica') d(`M${x - col - 3 * e} ${piso.yt + 2} a2 2 0 1 0 0.1 0 M${x + col + 3 * e} ${piso.yt + 2} a2 2 0 1 0 0.1 0`, 'fino');
+    if (piso.orden === 'corintia') d(`M${x - col} ${piso.yt + 12} Q${x} ${piso.yt + 5} ${x + col} ${piso.yt + 12}`, 'fino');
+  }
+});
+
+// Ático: pilastras, ventanas cuadradas en arcadas alternas y ménsulas bajo la cornisa
+d(`M${xs[0]} ${ATICO.yt} H${xs[RUINA + 2]} M${xs[0] - 4} ${ATICO.yt - 6} H${xs[RUINA + 2]}`);
+for (let i = 0; i <= RUINA + 2; i++) {
+  const x = xs[i], e = escorzo(i);
+  d(`M${x - 5 * e} ${ATICO.yb} V${ATICO.yt} M${x + 5 * e} ${ATICO.yb} V${ATICO.yt}`, 'fino');
+}
+for (let i = 0; i < RUINA + 2; i++) {
+  const a = xs[i], b = xs[i + 1], w = b - a;
+  if (i % 2 === 1) d(`M${a + w * 0.38} ${ATICO.yb - 26} h${w * 0.24} v-16 h${-w * 0.24} Z`);
+  d(`M${a + w * 0.3} ${ATICO.yt + 7} v-6 M${a + w * 0.7} ${ATICO.yt + 7} v-6`, 'fino');
+}
+
+lienzo = svg;   // fin de lo recortado
+
+// Ruina: el borde quebrado en tinta, con la cara del corte sombreada
+d('M' + QUIEBRE.map(([x, y]) => `${x} ${y}`).join(' L'));
+{
+  // rayado corto a lo largo del borde: el espesor del muro roto
+  let rayado = '';
+  for (let i = 1; i < QUIEBRE.length; i++) {
+    const [x0, y0] = QUIEBRE[i - 1], [x1, y1] = QUIEBRE[i];
+    const largo = Math.hypot(x1 - x0, y1 - y0), pasos = Math.max(1, Math.round(largo / 4.5));
+    for (let k = 0; k < pasos; k++) {
+      const x = x0 + (x1 - x0) * k / pasos, y = y0 + (y1 - y0) * k / pasos;
+      rayado += `M${x.toFixed(1)} ${y.toFixed(1)} l5 4 `;
+    }
+  }
+  d(rayado, 'fino');
+  // piedras sueltas a la vista cerca del corte
+  d([[xr - 2, 110], [xr + 8, 124], [xr + 20, 156], [xr + 24, 170], [xr + 33, 200], [xr + 36, 218]]
+    .map(([x, y]) => `M${x} ${y} h7 v3.5 h-7 Z`).join(' '), 'fino');
+}
+
+// Anillo interior que asoma por el hueco: arcos más chicos, una cornisa y su propio borde roto
+{
+  const xi0 = xr + 46, ancho = xf - xi0, n = 4, w = ancho / n;
+  d(`M${xi0} 192 L${xi0 + 10} 186 L${xi0 + 19} 190 L${xi0 + 31} 181 L${xi0 + 45} 187 L${xi0 + 58} 180 L${xi0 + 72} 188 L${xf} 194 V238`, 'fino');
+  d(`M${xi0} 206 H${xf} M${xi0} 210 H${xf}`, 'fino');
+  for (let k = 0; k < n; k++) {
+    const a = xi0 + k * w, izq = a + w * 0.22, der = a + w * 0.78, r = (der - izq) / 2;
+    d(`M${izq} 236 V222 A${r} ${r} 0 0 1 ${der} 222 V236`, 'fino');
+    // oscuro adentro del arco
+    d(`M${izq + r * 0.5} 224 V235 M${izq + r} 220 V235 M${izq + r * 1.5} 224 V235`, 'fino');
+    d(`M${a + w * 0.4} 196 h${w * 0.2} v7 h${-w * 0.2} Z`, 'fino');   // ventanita
+  }
+}
+
+// ---------- Alrededor: el arco, los pinos y la plaza ----------
+// Cada pieza se dibuja en sus propias coordenadas (los pies en y = 0).
+// Tiene dos capas: "mov" (la que se anima) y adentro la que la ubica y escala.
+// Con .parte() se arma un subgrupo (una pierna, un brazo, una rueda) que se puede rotar solo.
+function grupo(x, y, escala = 1, espejo = false) {
+  const mov = document.createElementNS(NS, 'g');
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('transform', `translate(${x} ${y}) scale(${espejo ? -escala : escala} ${escala})`);
+  mov.appendChild(g);
+  svg.appendChild(mov);
+  const pincel = (destino) => (str, clase = '') => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', str);
+    if (clase) p.setAttribute('class', clase);
+    // compensamos la escala para que todas las líneas tengan el mismo grosor
+    if (escala !== 1) p.style.strokeWidth = (clase.split(' ').includes('fino') ? 1 : 1.5) / escala;
+    destino.appendChild(p);
+    return p;
+  };
+  const dibujar = pincel(g);
+  dibujar.mov = mov;
+  dibujar.parte = () => {
+    const sub = document.createElementNS(NS, 'g');
+    g.appendChild(sub);
+    const f = pincel(sub);
+    f.g = sub;
+    return f;
+  };
+  return dibujar;
+}
+const circulo = (cx, cy, r) => `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
+
+// Arco de Constantino: tres arcos, cuatro columnas, medallones y estatuas sobre el ático
+{
+  const a = grupo(-95, SUELO);
+  a('M-108 0 H108 M-105 -6 V-118 M105 -6 V-118');
+  a('M-106 -6 H106', 'fino');
+  a('M-28 -6 V-70 A28 28 0 0 1 28 -70 V-6');
+  a('M-32 -70 A32 32 0 0 1 32 -70', 'fino');
+  for (const c of [-64, 64]) {
+    a(`M${c - 15} -6 V-48 A15 15 0 0 1 ${c + 15} -48 V-6`);
+    a(`M${c - 18} -48 A18 18 0 0 1 ${c + 18} -48`, 'fino');
+    for (const k of [-12.5, 12.5]) a(circulo(c + k, -88, 9) + ' ' + circulo(c + k, -88, 6.5), 'fino');
+  }
+  for (const x of [-92, -40, 40, 92]) {
+    a(`M${x - 7} -6 V-30 H${x + 7} V-6 M${x - 4} -30 V-106 M${x + 4} -30 V-106 M${x - 7} -106 H${x + 7} M${x - 6} -110 H${x + 6}`);
+    a(`M${x - 4} -169 L${x - 3} -186 H${x + 3} L${x + 4} -169 ` + circulo(x, -190, 3.2));   // estatua
+  }
+  a('M-110 -112 H110 M-112 -118 H112 M-112 -124 H112');
+  a('M-100 -124 V-164 M100 -124 V-164 M-104 -164 H104 M-104 -169 H104');
+  a('M-40 -130 H40 V-160 H-40 Z');
+  a('M-31 -138 H31 M-33 -145 H33 M-29 -152 H29', 'fino');           // la inscripción
+  a('M-92 -132 H-50 V-158 H-92 Z M50 -132 H92 V-158 H50 Z', 'fino'); // relieves del ático
+}
+
+// Pinos piñoneros, con su copa de paraguas (la copa es una parte aparte para mecerla)
+const copas = [];
+function pino(x, espejo) {
+  const p = grupo(x, SUELO, 1, espejo);
+  p('M-3 0 C-8 -60 4 -120 -6 -196 M5 0 C0 -60 12 -120 2 -196');
+  const copa = p.parte();
+  copa('M-4 -190 L-28 -204 M0 -194 L4 -210 M2 -192 L28 -206', 'fino');
+  copa('M-78 -200 C-92 -206 -86 -224 -66 -224 C-62 -240 -36 -244 -24 -234 C-14 -250 16 -250 26 -236 ' +
+    'C40 -246 66 -240 66 -224 C86 -226 92 -206 74 -200 C40 -194 -40 -194 -78 -200 Z', 'verde');
+  copa('M-56 -214 q8 -6 16 0 M-20 -226 q8 -6 16 0 M18 -216 q8 -6 16 0 M44 -224 q6 -5 12 0', 'fino');
+  copas.push(copa.g);
+}
+pino(-272, false);
+pino(1015, true);
+
+// Un centurión que posa para las fotos (y cada tanto golpea la lanza contra el suelo)
+const centurion = grupo(-170, 614, 1.8);
+let brazoCenturion, lanza, golpe;
+{
+  const c = centurion;
+  c(circulo(0, -58, 5));
+  c('M-7 -59 Q0 -71 7 -59 M-6 -59 V-53 M6 -59 V-53');
+  c('M-11 -66 Q0 -86 11 -66 M-8 -67 Q0 -80 8 -67', 'rojo');         // cimera del casco
+  c('M-9 -50 Q0 -53 9 -50 L8 -31 H-8 Z', 'tapa');                    // coraza
+  c('M-8.6 -45 H8.6 M-8.3 -40 H8.3 M-8 -35 H8', 'fino');
+  c('M-8 -31 L-9 -21 M-4 -31 L-4.5 -21 M0 -31 V-21 M4 -31 L4.5 -21 M8 -31 L9 -21 M-9.5 -21 H9.5');
+  c('M-4 -21 L-5 0 M4 -21 L5 0 M-7.5 0 H-2 M2.5 0 H8 M-6 -7 h2.5 M4.5 -7 h2.5');
+  c('M-9 -50 Q-17 -34 -14 -16 L-9 -22', 'rojo');                    // capa
+  brazoCenturion = c('M9 -48 L15 -38 L13 -31');                    // brazo (se dobla al levantar la lanza)
+  lanza = c.parte();
+  lanza('M14 -84 V2 M12 -84 L14 -92 L16 -84 Z');
+  golpe = c('M7 1 l-4 -2 M21 1 l4 -2 M9 -3 l-3 -4 M19 -3 l3 -4', 'fino');   // polvo del golpe
+  golpe.style.opacity = 0;
+  c('M-23 -46 Q-15 -49 -13 -45 V-17 Q-15 -13 -23 -15 Z ' + circulo(-18, -31, 2.5), 'tapa'); // escudo
+}
+
+// Turista sacándole una foto (con flash)
+let flash;
+{
+  const t = grupo(230, 616, 1.8);
+  t(circulo(0.5, -57, 5.5));
+  t('M-6 -60 Q0.5 -67 7 -60 M-6 -60 H-12');                         // gorra
+  t('M-7 -49 Q0 -52 7 -49 L8 -28 H-8 Z', 'tapa');
+  t('M7 -47 H13 V-31 H8', 'fino');                                  // mochila
+  t('M-8 -28 V-18 H-1 L0 -23 L1 -18 H8 V-28 M-5 -18 V0 M5 -18 V0 M-8 0 H-3 M3 0 H8');
+  t('M-7 -47 L-14 -53 L-17 -60 M-5 -45 L-12 -51 L-15 -59');
+  t('M-21 -67 H-13 V-55 H-21 Z');                                   // celular
+  flash = t('M-17 -71 V-76 M-11 -69 L-8 -72 M-23 -69 L-26 -72 M-10 -61 H-6 M-24 -61 H-28', 'rojo');
+  flash.style.opacity = 0;                                          // solo aparece cuando saca la foto
+}
+
+// Mamá con sombrero y su hijo con un helado, caminando
+const mama = grupo(-10, 618, 1.8);
+mama(circulo(0, -58, 5));
+mama('M-13 -61 H13 M-6 -61 Q0 -71 6 -61');
+mama('M-6 -50 Q0 -52 6 -50 L13 -16 H-13 Z', 'tapa');               // vestido
+mama('M6 -48 L11 -36 L13 -30');                                    // mano del nene
+const mamaBrazo = mama.parte(); mamaBrazo('M-6 -48 L-10 -30'); mamaBrazo('M-15 -30 h8 v9 h-8 Z', 'fino');
+const mamaP1 = mama.parte(); mamaP1('M-3 -16 V0 H1');
+const mamaP2 = mama.parte(); mamaP2('M3 -16 V0 H7');
+
+const nene = grupo(30, 618, 1.8);
+nene(circulo(0, -38, 4));
+nene('M-5 -33 Q0 -35 5 -33 L6 -16 H-6 Z', 'tapa');
+nene('M-5 -31 L-9 -30 M5 -31 L10 -37');
+nene('M7.5 -44 L10.5 -35 L13.5 -44 Z');
+nene('M7.5 -44 a3 3 0 0 1 6 0', 'verde');                         // pistacchio
+nene('M8.5 -47 a2.5 2.5 0 0 1 5 0', 'rojo');                      // fragola
+const neneP1 = nene.parte(); neneP1('M-2.5 -16 V0 H0.5');
+const neneP2 = nene.parte(); neneP2('M2.5 -16 V0 H5');
+
+// Una pareja de la mano, caminando
+const el = grupo(360, 610, 1.8);
+el(circulo(0, -60, 5) + ' M-5 -62 Q0 -67 5 -62');
+el('M-8 -52 Q0 -55 8 -52 L7 -26 H-7 Z', 'tapa');
+el('M8 -50 L13 -36 L16 -30');                                      // mano de ella
+const elBrazo = el.parte(); elBrazo('M-8 -50 L-11 -34');
+const elP1 = el.parte(); elP1('M-3 -26 V0 H1');
+const elP2 = el.parte(); elP2('M3 -26 V0 H7');
+
+const ella = grupo(403, 613, 1.8);
+ella(circulo(0, -58, 5) + ' M-5 -60 q-6 2 -7 10');
+ella('M-6 -50 Q0 -52 6 -50 L5 -34 L9 -16 H-9 L-5 -34 Z', 'tapa');
+ella('M-6 -48 L-10 -36 L-8 -32');                                  // mano de él
+const ellaBrazo = ella.parte(); ellaBrazo('M6 -48 L10 -34'); ellaBrazo('M10 -34 h7 v10 h-7 Z M11.5 -34 q2 -5 4 0', 'fino');
+const ellaP1 = ella.parte(); ellaP1('M-3 -16 V0 H1');
+const ellaP2 = ella.parte(); ellaP2('M3 -16 V0 H7');
+
+// Farol de la plaza
+{
+  const f = grupo(530, 612, 1.1);
+  f('M-8 0 H8 M-6 -4 H6 M-4 -4 V-14 H4 V-4 M0 -14 V-104 M-3 -40 H3 M-3 -70 H3');
+  f('M-6 -104 H6 M-5 -104 L-8 -120 H8 L5 -104 M-10 -120 L0 -128 L10 -120 M0 -128 V-133');
+  f('M-4 -108 L-5 -116 M4 -108 L5 -116', 'fino');
+}
+
+// Motoneta: entra por la derecha y va hacia la izquierda, por el carril de adelante
+const moto = grupo(950, 640, 1.8, true);   // espejada: mira a la izquierda
+moto('M-36 -12 Q-38 -30 -18 -32 H2 Q8 -32 8 -22 L6 -14 H-34 Z', 'tapa verde');
+moto('M6 -14 H18 L26 -44 M22 -44 H32 M18 -14 L22 -9', 'verde');
+moto(circulo(30, -40, 3));
+const ruedas = [-22, 22].map((cx) => {
+  const r = moto.parte();
+  r(circulo(cx, -9, 9) + ` M${cx - 9} -9 H${cx + 9} M${cx} -18 V0`);
+  return r.g;
+});
+const piloto = moto.parte();
+piloto('M-12 -33 L-9 -56 Q-5 -59 -1 -56 L-2 -33 Z', 'tapa');
+piloto(circulo(-5, -64, 6) + ' M-3 -66 H7');                       // casco
+piloto('M-3 -53 L10 -48 L24 -44 M-8 -33 L6 -30 L10 -14');
+moto('M-60 -24 h-18 M-56 -16 h-24 M-62 -32 h-12', 'fino');          // velocidad
+
+// Palomas
+function paloma(x) {
+  const p = grupo(x, 621, 1.6);
+  p('M0 -6 Q6 -14 16 -8 Q20 -4 16 -2 Q8 0 0 -6 Z M0 -6 L-6 -8 L-5 -4 Z M7 -3 V0 M10 -3 V0', 'tapa');
+  p(circulo(16, -12, 2.5) + ' M18.5 -12 l2.5 1');
+  return p.mov;
+}
+const palomas = [paloma(640), paloma(684)];
+svg.appendChild(moto.mov);   // la moto va por delante de las palomas cuando pasa
+
+// Adoquines (sampietrini)
+{
+  let s = '';
+  for (let x = -350; x < 1090; x += 22) s += `M${x} 652 q11 -7 22 0 `;
+  for (let x = -339; x < 1090; x += 22) s += `M${x} 660 q11 -7 22 0 `;
+  d(s, 'fino');
+}
+
+// ---------- Movimiento (GSAP), después de que Vivus termina de dibujar ----------
+const IZQUIERDA = -470;   // por dónde vuelven a entrar (fuera del cuadro)
+const RECORRIDO = 1660;   // cuánto caminan antes de dar la vuelta
+
+// Avanza sin fin (sentido 1 = a la derecha, -1 = a la izquierda): al salir por un borde entra por el otro
+function cruzar(movs, xBase, velocidad, recorrido = RECORRIDO, izquierda = IZQUIERDA, sentido = 1) {
+  const envolver = gsap.utils.wrap(izquierda - xBase, izquierda - xBase + recorrido);
+  return gsap.to(movs, {
+    x: `${sentido > 0 ? '+=' : '-='}${recorrido}`, duration: recorrido / velocidad, ease: 'none', repeat: -1,
+    modifiers: { x: gsap.utils.unitize(envolver) },
+  });
+}
+
+// Piernas y brazos que van y vienen, y un rebote leve en cada paso
+function pasos(piernas, brazos, movs, paso = 0.42) {
+  const [p1, p2] = piernas;
+  gsap.fromTo(p1, { rotation: -16 }, { rotation: 16, transformOrigin: '0% 0%', duration: paso, ease: 'sine.inOut', repeat: -1, yoyo: true });
+  gsap.fromTo(p2, { rotation: 16 }, { rotation: -16, transformOrigin: '0% 0%', duration: paso, ease: 'sine.inOut', repeat: -1, yoyo: true });
+  brazos.forEach(([b, origen]) =>
+    gsap.fromTo(b, { rotation: 12 }, { rotation: -12, transformOrigin: origen, duration: paso, ease: 'sine.inOut', repeat: -1, yoyo: true }));
+  gsap.to(movs, { y: -2, duration: paso / 2, ease: 'sine.inOut', repeat: -1, yoyo: true });
+}
+
+let movimiento = null;
+
+function animarEscena() {
+  detener();
+  if (movimientoReducido) return;
+  svg.classList.add('con-relleno');
+  movimiento = gsap.context(() => {
+    // Caminantes: misma velocidad, así nunca se pisan entre ellos
+    cruzar([mama.mov, nene.mov], -10, 60);
+    pasos([mamaP1.g, mamaP2.g], [[mamaBrazo.g, '100% 0%']], [mama.mov]);
+    pasos([neneP1.g, neneP2.g], [], [nene.mov], 0.3);
+    cruzar([el.mov, ella.mov], 360, 60);
+    pasos([elP1.g, elP2.g], [[elBrazo.g, '100% 0%']], [el.mov]);
+    pasos([ellaP1.g, ellaP2.g], [[ellaBrazo.g, '0% 0%']], [ella.mov], 0.4);
+
+    // Motoneta: un poco más rápida que la gente, de derecha a izquierda
+    cruzar(moto.mov, 950, 120, 1720, -540, -1);
+    gsap.to(ruedas, { rotation: 360, transformOrigin: '50% 50%', duration: 0.5, ease: 'none', repeat: -1 });
+    gsap.to(piloto.g, { y: -0.8, duration: 0.18, ease: 'sine.inOut', repeat: -1, yoyo: true });
+
+    // Detalles: palomas que picotean, pinos que se mecen, el flash del turista
+    palomas.forEach((p, i) => gsap.to(p, {
+      rotation: 16, transformOrigin: '60% 100%', duration: 0.18, ease: 'power1.inOut',
+      repeat: -1, yoyo: true, repeatDelay: 1.1 + i * 0.7,
+    }));
+    copas.forEach((c, i) => gsap.fromTo(c, { rotation: -0.8 }, {
+      rotation: 0.8, transformOrigin: '50% 100%', duration: 2.6 + i * 0.5, ease: 'sine.inOut', repeat: -1, yoyo: true,
+    }));
+    gsap.timeline({ repeat: -1, repeatDelay: 3.2, delay: 1 })
+      .to(flash, { opacity: 1, duration: 0.05 })
+      .to(flash, { opacity: 0, duration: 0.35 });
+
+    // Centurión: levanta la lanza y la golpea contra el suelo, cada tanto
+    brazoCenturion.style.strokeDasharray = 'none';   // el brazo cambia de forma: sin el trazo de Vivus
+    gsap.timeline({ repeat: -1, repeatDelay: 2.4, delay: 0.6 })
+      .to(lanza.g, { y: -8, x: 1, duration: 0.55, ease: 'power2.out' })
+      .to(brazoCenturion, { attr: { d: 'M9 -48 L16 -44 L14 -39' }, duration: 0.55, ease: 'power2.out' }, '<')
+      .to(lanza.g, { y: 0, x: 0, duration: 0.12, ease: 'power3.in' }, '+=0.2')
+      .to(brazoCenturion, { attr: { d: 'M9 -48 L15 -38 L13 -31' }, duration: 0.12, ease: 'power3.in' }, '<')
+      .fromTo(golpe, { opacity: 1, scale: 0.6, transformOrigin: '50% 100%' }, { opacity: 0, scale: 1.25, duration: 0.45, ease: 'power1.out' })
+      .to(centurion.mov, { y: 1, duration: 0.05, yoyo: true, repeat: 1 }, '<');
+  });
+}
+
+function detener() {
+  if (movimiento) { movimiento.revert(); movimiento = null; }   // vuelve todo a su lugar
+  svg.classList.remove('con-relleno');
+  flash.style.opacity = 0;
+  golpe.style.opacity = 0;
+}
+
+// ---------- Dibujo con Vivus ----------
+let modo = 'oneByOne';
+let vivus = null;
+
+function crear() {
+  detener();
+  if (vivus) vivus.destroy();
+  vivus = new Vivus(svg, {
+    type: modo,
+    duration: modo === 'oneByOne' ? 420 : 180,
+    animTimingFunction: Vivus.EASE_OUT,
+    start: movimientoReducido ? 'manual' : 'autostart',
+  }, animarEscena);                       // cuando termina de dibujar, arranca el movimiento
+  if (movimientoReducido) vivus.finish();
+}
+
+document.querySelectorAll('[data-modo]').forEach((btn) => btn.addEventListener('click', () => {
+  modo = btn.dataset.modo;
+  document.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  crear();
+}));
+document.querySelector('#dibujar').addEventListener('click', () => { detener(); vivus.stop().reset().play(); });
+document.querySelector('#borrar').addEventListener('click', () => { detener(); vivus.play(-2); });
+
+crear();
+</script>
+</body>
+</html>

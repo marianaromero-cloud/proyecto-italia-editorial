@@ -1,0 +1,76 @@
+{
+  "fecha": "2026-11-05T15:22:23.127Z",
+  "ok": false,
+  "resultados": [
+    {
+      "nombre": "Nada se sale en 1440, 1024, 768, 390 y 320",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Accesibilidad sin infracciones (axe, WCAG AA)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Sin controles nativos de fecha ni de selección (calendario y selector propios)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Textos sin cortar ni salirse de su caja",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Contraste legible al pasar el mouse (≥ 3:1)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Íconos centrados en sus botones",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Botón flotante de WhatsApp visible al bajar",
+      "pasa": false,
+      "detalle": "no hay un enlace a WhatsApp fijo en pantalla"
+    },
+    {
+      "nombre": "Formularios",
+      "pasa": false,
+      "detalle": "la página no tiene formulario"
+    },
+    {
+      "nombre": "Teclado: el primer Tab enfoca algo con foco visible",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Movimiento reducido: sin animaciones en bucle",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Contenido legible sin JS",
+      "pasa": true,
+      "detalle": "h1=true, 1801 caracteres, 0 secciones invisibles"
+    },
+    {
+      "nombre": "Sin errores de JS ni archivos rotos",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Piso de vida (medir-vida)",
+      "pasa": false,
+      "detalle": "Para comparar con el registro: hero = foto al costado del texto; botones con flecha diagonal = 0; tipografía = Bodoni Moda · FAIL  Secciones con vida (≥ 75 %): 67 % · FAIL  Recortes con transparencia distintos (≥ 2): 0 · FAIL  Trazo SVG propio (≥ 1): 0 · FAIL  Pocas señales de diseño por defecto (etiquetas ≤ 2, \"·\" ≤ 3, flechas ≤ 3): etiquetas 0, \"·\" 0, flechas 4"
+    },
+    {
+      "nombre": "Lighthouse móvil ≥ 90 en las cuatro categorías",
+      "pasa": true,
+      "detalle": "performance 92, accessibility 100, best-practices 100, seo 100"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "url": "http://127.0.0.1:61437/",
+  "fecha": "2026-11-05T15:22:15.135Z",
+  "ok": false,
+  "criterios": [
+    [
+      "Secciones con vida (≥ 75 %)",
+      false,
+      "67 %"
+    ],
+    [
+      "Mitad de abajo con vida (≥ 60 %)",
+      true,
+      "67 %"
+    ],
+    [
+      "Hero reacciona al mouse o al scroll",
+      true,
+      "mouse"
+    ],
+    [
+      "Recortes con transparencia distintos (≥ 2)",
+      false,
+      0
+    ],
+    [
+      "Trazo SVG propio (≥ 1)",
+      false,
+      0
+    ],
+    [
+      "Movimiento ligado al scroll (≥ 1)",
+      true,
+      "por posición"
+    ],
+    [
+      "Movimiento reducido sin animaciones",
+      true,
+      0
+    ],
+    [
+      "Consola sin errores",
+      true,
+      0
+    ],
+    [
+      "Sin desborde horizontal",
+      true,
+      "0 px"
+    ],
+    [
+      "Sin secciones casi vacías (contenido ≥ 12 %)",
+      true,
+      "ninguna"
+    ],
+    [
+      "Nada sobresale debajo del pie (≤ 40 px)",
+      true,
+      "0 px"
+    ],
+    [
+      "Sin imágenes translúcidas grandes detrás del texto",
+      true,
+      0
+    ],
+    [
+      "Sin fotos grandes repetidas",
+      true,
+      0
+    ],
+    [
+      "Tipografía con carácter (no de sistema ni la de siempre)",
+      true,
+      "título: Bodoni Moda · texto: Montserrat"
+    ],
+    [
+      "Pocas señales de diseño por defecto (etiquetas ≤ 2, \"·\" ≤ 3, flechas ≤ 3)",
+      false,
+      "etiquetas 0, \"·\" 0, flechas 4"
+    ],
+    [
+      "Formularios con nombre y teléfono o email",
+      true,
+      "sin formularios"
+    ],
+    [
+      "Sin kit de cards idénticas (≤ 6 con el mismo radio y sombra)",
+      true,
+      0
+    ],
+    [
+      "Sin esqueleto por defecto (≤ 2 de sus 7 bloques)",
+      true,
+      "hero partido"
+    ]
+  ],
+  "bloques": [
+    {
+      "i": 0,
+      "tag": "section",
+      "id": "historia",
+      "alto": 814,
+      "vivo": true,
+      "animaciones": 0,
+      "scroll": true,
+      "mouse": false
+    },
+    {
+      "i": 1,
+      "tag": "section",
+      "id": "",
+      "alto": 536,
+      "vivo": false,
+      "animaciones": 0,
+      "scroll": false,
+      "mouse": false
+    },
+    {
+      "i": 2,
+      "tag": "section",
+      "id": "linea-historica",
+      "alto": 1358,
+      "vivo": true,
+      "animaciones": 0,
+      "scroll": true,
+      "mouse": true
+    },
+    {
+      "i": 3,
+      "tag": "section",
+      "id": "",
+      "alto": 569,
+      "vivo": true,
+      "animaciones": 0,
+      "scroll": true,
+      "mouse": true
+    },
+    {
+      "i": 4,
+      "tag": "section",
+      "id": "",
+      "alto": 639,
+      "vivo": true,
+      "animaciones": 0,
+      "scroll": true,
+      "mouse": false
+    },
+    {
+      "i": 5,
+      "tag": "footer",
+      "id": "",
+      "alto": 358,
+      "vivo": false,
+      "animaciones": 0,
+      "scroll": false,
+      "mouse": false
+    }
+  ],
+  "material": {
+    "fotos": 7,
+    "recortes": 0,
+    "trazos": 0,
+    "scrollLigado": 0,
+    "tresD": 0,
+    "indicadores": 0,
+    "selectores": 0
+  },
+  "salud": {
+    "desborde": 0,
+    "vacias": [],
+    "sobrante": 0,
+    "manchas": 0,
+    "repetidas": 0,
+    "precios": 0,
+    "fuentes": {
+      "titulo": "Bodoni Moda",
+      "texto": "Montserrat"
+    },
+    "fuentesGenericas": [],
+    "etiquetas": 0,
+    "puntos": 0,
+    "flechas": 4,
+    "diagonales": 0,
+    "formularios": 0,
+    "formulariosIncompletos": 0,
+    "kitCards": 0,
+    "esqueleto": [
+      "hero partido"
+    ]
+  },
+  "reducido": 0,
+  "errores": []
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-05T18:36:59.468Z",
+  "results": [
+    {
+      "name": "Inicialización diferida: primera vista estática y sin render fuera de pantalla",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Modelo y controles visibles al entrar en la sección",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Flechas del teclado giran la torre y Restablecer recupera la vista original",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Botones izquierda y derecha funcionan",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Arrastre con mouse gira horizontalmente",
+      "status": "APROBADO"
+    },
+    {
+      "name": "En reposo no hay rotación ni redibujado automático",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Escritorio: responsive, contraste, foco y captura",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Móvil: giro táctil y desplazamiento vertical disponibles",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Móvil con movimiento reducido: controles, sin desborde y captura",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Sin JavaScript: dibujo estático disponible y controles ocultos",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Si falla Zdog se conserva el dibujo estático",
+      "status": "APROBADO"
+    }
+  ]
+}

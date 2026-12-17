@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eee9dd">
+  <title>ITALIA — Ciudades</title>
+  <meta name="description" content="Italia está llena de ciudades con identidad propia: historia, arte, ritmo y carácter que se sienten en cada calle.">
+  <link rel="icon" href="../imgs/favicon.svg" type="image/svg+xml">
+
+  <link
+    href="../vendor/bootstrap-site.min.css"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="../css/editorial.css?v=tricolor-3">
+  <link rel="stylesheet" href="../vendor/jsvectormap.min.css">
+<link rel="stylesheet" href="../css/mapa-editorial.css?v=alineacion-8">
+<noscript><style>.navbar-collapse.collapse{display:block}.navbar-toggler{display:none}</style></noscript>
+</head>
+<body data-page="1">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand logo" href="../index.html">
+          ITALIA
+          <span class="logo-line" aria-hidden="true"></span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menuPrincipal"
+          aria-controls="menuPrincipal"
+          aria-expanded="false"
+          aria-label="Abrir menú"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Historia</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="pagina1.html">Ciudades</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pagina2.html">Gastronomía</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pagina3.html">Cultura</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+
+    <!-- Hero -->
+    <section class="hero py-5" id="ciudades">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-12 col-lg-6">
+            <span class="accent-line accent-line--red" aria-hidden="true"></span>
+            <h1>Un país, muchas ciudades</h1>
+            <p class="lead">
+              Italia está llena de ciudades con identidad propia: historia, arte,
+              ritmo y carácter que se sienten en cada calle.
+            </p>
+            <a href="#destacadas" class="btn btn-italia">
+              Explorar ciudades →
+            </a><div class="hero-strip" aria-hidden="true" style="--strip-image:url('../imgs/florencia.webp')"></div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <img
+              src="../imgs/venecia.webp" alt="El Gran Canal de Venecia"
+              class="img-fluid img-pagina img-pagina--lg"
+             fetchpriority="high" decoding="async" width="1400" height="1000" srcset="../imgs/venecia-640.webp 640w, ../imgs/venecia.webp 1200w" sizes="(max-width: 991px) 90vw, 45vw">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="intro py-5">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-12 col-lg-7">
+            <span class="accent-line accent-line--green" aria-hidden="true"></span>
+            <h2>Ciudades que definen a Italia</h2>
+            <p>
+              Desde capitales históricas hasta centros creativos, las ciudades
+              italianas concentran siglos de legado y una vida urbana vibrante
+              que sigue marcando su identidad.
+            </p>
+          </div>
+          <div class="col-12 col-lg-5">
+            <img
+              src="../imgs/florencia.webp" alt="Catedral de Santa María del Fiore en Florencia"
+              class="img-fluid img-pagina img-pagina--md"
+             loading="lazy" decoding="async" width="1400" height="1000" srcset="../imgs/florencia-640.webp 640w, ../imgs/florencia.webp 1200w" sizes="(max-width: 991px) 90vw, 45vw">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ciudades destacadas -->
+    <section class="py-5" id="destacadas">
+      <div class="container">
+        <span class="accent-line accent-line--red" aria-hidden="true"></span>
+        <h2>Ciudades destacadas</h2>
+        <p class="section-subtitle">
+          Cuatro destinos que ayudan a entender la diversidad urbana de Italia.
+        </p>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-6">
+            <article class="card feature-card h-100">
+              <div class="feature-card__img" aria-hidden="true" style="background-image:url('../imgs/roma.webp')"></div>
+              <div class="feature-card__body">
+                <h3>Roma</h3>
+                <p>
+                  La capital mezcla antigüedad y modernidad: foros, plazas y
+                  una vida cotidiana intensa en el corazón del país.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <article class="card feature-card h-100">
+              <div class="feature-card__img" aria-hidden="true" style="background-image:url('../imgs/florencia.webp')"></div>
+              <div class="feature-card__body">
+                <h3>Florencia</h3>
+                <p>
+                  Cuna del Renacimiento, con arte, arquitectura y calles que
+                  respiran historia en cada esquina.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <article class="card feature-card h-100">
+              <div class="feature-card__img" aria-hidden="true" style="background-image:url('../imgs/venecia.webp')"></div>
+              <div class="feature-card__body">
+                <h3>Venecia</h3>
+                <p>
+                  Una ciudad sobre el agua, de canales, puentes y una atmósfera
+                  única en el mundo.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <article class="card feature-card h-100">
+              <div class="feature-card__img" aria-hidden="true" style="background-image:url('../imgs/milan.webp')"></div>
+              <div class="feature-card__body">
+                <h3>Milán</h3>
+                <p>
+                  Metrópolis moderna de moda, diseño e industria, con una
+                  fuerte proyección internacional.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recorrido por el país -->
+    <section class="py-5">
+      <div class="container">
+        <span class="accent-line accent-line--green" aria-hidden="true"></span>
+        <h2>Un recorrido por el país</h2>
+        <p class="section-subtitle">
+          Del norte al sur, cada región ofrece un paisaje y un ritmo distintos.
+        </p>
+
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-12 col-lg-6">
+            <div class="mapa-italia" data-mapa="ciudades"><img class="map-static" src="../imgs/italia.svg" alt="Mapa de Italia, con Sicilia y Cerdeña" width="900" height="1170">
+              <div class="mapa-italia__info">
+                <p class="mapa-italia__hint">Hacé clic en una región</p>
+                <h3 class="mapa-italia__titulo">Italia</h3>
+                <p class="mapa-italia__texto">Explorá el mapa para conocer cada zona del país.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="region-list" role="group" aria-label="Zonas de Italia">
+              <div class="region-item" data-region="norte">
+                <span class="region-icon" aria-hidden="true"></span>
+                <div>
+                  <h3>Norte</h3>
+                  <p>Ciudades modernas, lagos y montañas.</p>
+                </div>
+              </div>
+              <div class="region-item" data-region="centro">
+                <span class="region-icon" aria-hidden="true"></span>
+                <div>
+                  <h3>Centro</h3>
+                  <p>Corazón histórico, colinas y paisajes icónicos.</p>
+                </div>
+              </div>
+              <div class="region-item" data-region="sur">
+                <span class="region-icon" aria-hidden="true"></span>
+                <div>
+                  <h3>Sur</h3>
+                  <p>Historia, costa e identidad cultural intensa.</p>
+                </div>
+              </div>
+              <div class="region-item" data-region="islas">
+                <span class="region-icon" aria-hidden="true"></span>
+                <div>
+                  <h3>Islas</h3>
+                  <p>Sicilia y Cerdeña, con identidad propia.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Datos de interés -->
+    <section class="datos-clave py-5">
+      <div class="container">
+        <span class="accent-line accent-line--red" aria-hidden="true"></span>
+        <h2>Datos de interés</h2>
+        <p class="section-subtitle">
+          Tres claves para entender el valor de las ciudades italianas.
+        </p>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <article class="card dato-card h-100">
+              <div class="dato-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M3 21h18"/>
+                  <path d="M5 21V7l7-4 7 4v14"/>
+                  <path d="M9 21v-6h6v6"/>
+                </svg>
+              </div>
+              <h3>Capital histórica</h3>
+              <p>
+                Roma sigue siendo una referencia mundial de poder, arte y
+                memoria urbana.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card dato-card h-100">
+              <div class="dato-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                  <line x1="9" y1="9" x2="9.01" y2="9"/>
+                  <line x1="15" y1="9" x2="15.01" y2="9"/>
+                </svg>
+              </div>
+              <h3>Arte y arquitectura</h3>
+              <p>
+                Iglesias, plazas y museos concentran un patrimonio artístico
+                único en Europa.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card dato-card h-100">
+              <div class="dato-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </div>
+              <h3>Diversidad regional</h3>
+              <p>
+                De los Alpes al Mediterráneo, cada ciudad ofrece un carácter
+                y un paisaje distintos.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explorar -->
+    <section class="explorar py-5">
+      <div class="container">
+        <div class="row align-items-end g-4">
+          <div class="col-12 col-lg-8">
+            <span class="accent-line accent-line--red" aria-hidden="true"></span>
+            <h2>Seguí explorando Italia</h2>
+            <p class="section-subtitle">
+              Descubrí más sobre su historia, su cocina y su cultura.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="../index.html" class="btn btn-outline-italia">
+                Conocer su historia →
+              </a>
+              <a href="pagina2.html" class="btn btn-outline-italia">
+                Explorar su gastronomía →
+              </a>
+              <a href="pagina3.html" class="btn btn-outline-italia">
+                Descubrir su cultura →
+              </a>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <img
+              src="../imgs/costa.webp" alt="Costa de Cinque Terre"
+              class="img-fluid img-pagina img-pagina--sm"
+             loading="lazy" decoding="async" width="1400" height="1000" srcset="../imgs/costa-640.webp 640w, ../imgs/costa.webp 1200w" sizes="(max-width: 991px) 90vw, 45vw">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-3">
+          <a class="logo footer-logo" href="../index.html">ITALIA</a>
+          <p class="footer-tagline">
+            Historia. Ciudades. Gastronomía. Cultura.
+          </p>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <h3 class="footer-heading">Navegación</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Historia</a></li>
+            <li><a href="pagina1.html">Ciudades</a></li>
+            <li><a href="pagina2.html">Gastronomía</a></li>
+            <li><a href="pagina3.html">Cultura</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <h3 class="footer-heading">Sobre el sitio</h3>
+          <ul class="footer-links">
+            <li><a href="#" aria-disabled="true" tabindex="-1">Quiénes somos</a></li>
+            <li><a href="#" aria-disabled="true" tabindex="-1">Contacto</a></li>
+            <li><a href="#" aria-disabled="true" tabindex="-1">Términos de uso</a></li>
+            <li><a href="#" aria-disabled="true" tabindex="-1">Privacidad</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-3">
+          <h3 class="footer-heading">Seguinos</h3>
+          <div class="footer-social d-flex gap-3 mb-3">
+            <a href="#" aria-disabled="true" tabindex="-1" aria-label="Instagram">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#" aria-disabled="true" tabindex="-1" aria-label="Facebook">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a href="#" aria-disabled="true" tabindex="-1" aria-label="YouTube">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M22.5 6.5s-.2-1.6-.9-2.3c-.8-.9-1.7-.9-2.1-1C16.9 3 12 3 12 3s-4.9 0-7.5.2c-.4.1-1.3.1-2.1 1-.7.7-.9 2.3-.9 2.3S1.3 8.4 1.3 10.3v1.4c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.8.9 1.9.8 2.4.9 1.7.2 7.2.2 7.2.2s4.9 0 7.5-.2c.4-.1 1.3-.1 2.1-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8v-1.4c0-1.9-.2-3.8-.2-3.8z"/>
+                <polygon points="9.8,15.2 15.5,11.9 9.8,8.6" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="#" aria-disabled="true" tabindex="-1" aria-label="X">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.2 2H21l-6.6 7.5L22 22h-6.8l-4.5-6-5.1 6H2.9l7-8L2 2h7l4.1 5.5L18.2 2zm-1.2 18h1.9L7.1 3.9H5.1L17 20z"/>
+              </svg>
+            </a>
+          </div>
+          <div class="flag-stripe" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <p class="footer-copy"><a href="../creditos.html" style="color:inherit">Créditos de imágenes</a></p>
+      <hr class="footer-divider">
+      <p class="footer-copy mb-0">
+        © 2026 Italia. Sitio informativo y cultural.
+      </p>
+    </div>
+  </footer>
+
+  <script defer src="../vendor/bootstrap.bundle.min.js"></script>
+  <script defer src="../vendor/jsvectormap.min.js"></script>
+  <script defer src="../vendor/italy.min.js"></script>
+  <script defer src="../js/editorial.js"></script>
+  <script defer src="../js/galeria-ciudades.js?v=alineacion-8"></script>
+  <script defer src="../js/mapa-editorial.js?v=alineacion-8"></script>
+</body>
+</html>

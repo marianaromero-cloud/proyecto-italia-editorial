@@ -1,0 +1,173 @@
+{
+  "date": "2026-11-05T19:00:54.734Z",
+  "results": [
+    {
+      "name": "P1: responsive 1440px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P1: responsive 1024px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P1: responsive 768px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P1: responsive 390px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P1: responsive 320px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P1: axe WCAG AA y orden de encabezados",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P2: responsive 1440px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P2: responsive 1024px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P2: responsive 768px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P2: responsive 390px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P2: responsive 320px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P2: axe WCAG AA y orden de encabezados",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P3: responsive 1440px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P3: responsive 1024px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P3: responsive 768px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P3: responsive 390px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P3: responsive 320px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P3: axe WCAG AA y orden de encabezados",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P4: responsive 1440px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P4: responsive 1024px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P4: responsive 768px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P4: responsive 390px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P4: responsive 320px, imágenes y fondo crema",
+      "status": "APROBADO"
+    },
+    {
+      "name": "P4: axe WCAG AA y orden de encabezados",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Ciudades: filtros, reinicio y selección de lugar",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Ciudades: regiones por teclado y selección repetida",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Ciudades: fotos contextuales y navegación sin opciones duplicadas",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Galería: zonas, miniaturas y controles mantienen el contexto",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Galería: dos vistas reales para cada ciudad y reinicio al cambiar",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Galería: inclinación 3D, retorno y versión móvil con movimiento reducido",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Menú móvil: abrir, Escape, foco y navegación entre páginas",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Movimiento reducido: contenido visible y sin animaciones",
+      "status": "APROBADO"
+    },
+    {
+      "name": "index.html: textos originales completos y contenido sin JavaScript",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina1.html: textos originales completos y contenido sin JavaScript",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina2.html: textos originales completos y contenido sin JavaScript",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina3.html: textos originales completos y contenido sin JavaScript",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Carrusel: sin mapa y selección de los cuatro platos",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Carrusel: flechas, vuelta al primer plato y teclado",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Carrusel: sin autoplay, imágenes y vista móvil",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Carrusel: movimiento reducido y navegación accesible",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Recorrido normal: sin errores JS ni HTTP",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Fallo de la librería: mapa estático y selectores siguen disponibles",
+      "status": "APROBADO"
+    }
+  ]
+}

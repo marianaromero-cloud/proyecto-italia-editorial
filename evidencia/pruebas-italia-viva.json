@@ -1,0 +1,157 @@
+{
+  "date": "2026-11-05T19:30:34.226Z",
+  "results": [
+    {
+      "name": "index.html responsive 1440",
+      "status": "APROBADO"
+    },
+    {
+      "name": "index.html responsive 1024",
+      "status": "APROBADO"
+    },
+    {
+      "name": "index.html responsive 768",
+      "status": "APROBADO"
+    },
+    {
+      "name": "index.html responsive 390",
+      "status": "APROBADO"
+    },
+    {
+      "name": "index.html responsive 320",
+      "status": "APROBADO"
+    },
+    {
+      "name": "index.html accesibilidad WCAG AA",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina1.html responsive 1440",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina1.html responsive 1024",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina1.html responsive 768",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina1.html responsive 390",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina1.html responsive 320",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina1.html accesibilidad WCAG AA",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina2.html responsive 1440",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina2.html responsive 1024",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina2.html responsive 768",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina2.html responsive 390",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina2.html responsive 320",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina2.html accesibilidad WCAG AA",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina3.html responsive 1440",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina3.html responsive 1024",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina3.html responsive 768",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina3.html responsive 390",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina3.html responsive 320",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina3.html accesibilidad WCAG AA",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Coliseo: trazos, repeticion y fin con movimiento reducido",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Fondo WebGL: carga local, pausa, reanudacion y salida de vista",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Venecia: shader liquido, dia/noche, cambios rapidos y fin de animacion",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Postales: profundidad por capas, noche y teclado",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Mapa y galeria mantienen seleccion y fotografias",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Recetas: anotaciones contextuales y cuatro platos sin desbordes",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Torre: construccion, fechas, capitulos y giro manual",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Cultura: paisaje dibujado y control de repeticion",
+      "status": "APROBADO"
+    },
+    {
+      "name": "index.html contenido sin JavaScript",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina1.html contenido sin JavaScript",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina2.html contenido sin JavaScript",
+      "status": "APROBADO"
+    },
+    {
+      "name": "html/pagina3.html contenido sin JavaScript",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Fallo de librerias: imagenes, postales y torre conservan contenido",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Sin errores JavaScript ni recursos HTTP faltantes",
+      "status": "APROBADO"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+ "carpeta": "D:\\Escritorio\\works\\proyectos\\proyecto-italia-editorial",
+ "modo": "todos los archivos (sin git)",
+ "archivos": 16,
+ "hallazgos": [
+  {
+   "archivo": "js/galeria-ciudades.js",
+   "linea": 1,
+   "regla": "funcion-larga",
+   "gravedad": "baja",
+   "msg": "La función (anónima) tiene 102 líneas (límite 80)."
+  },
+  {
+   "archivo": "js/galeria-ciudades.js",
+   "linea": 3,
+   "regla": "funcion-larga",
+   "gravedad": "baja",
+   "msg": "La función (anónima) tiene 99 líneas (límite 80)."
+  },
+  {
+   "archivo": "js/mapa-editorial.js",
+   "linea": 1,
+   "regla": "funcion-larga",
+   "gravedad": "baja",
+   "msg": "La función (anónima) tiene 194 líneas (límite 80)."
+  },
+  {
+   "archivo": "js/mapa-editorial.js",
+   "linea": 17,
+   "regla": "funcion-larga",
+   "gravedad": "baja",
+   "msg": "La función (anónima) tiene 177 líneas (límite 80)."
+  },
+  {
+   "archivo": "js/mapa-interaccion.js",
+   "linea": 2,
+   "regla": "funcion-larga",
+   "gravedad": "baja",
+   "msg": "La función (anónima) tiene 177 líneas (límite 80)."
+  },
+  {
+   "archivo": "js/torre-pisa.js",
+   "linea": 2,
+   "regla": "funcion-larga",
+   "gravedad": "baja",
+   "msg": "La función (anónima) tiene 393 líneas (límite 80)."
+  },
+  {
+   "archivo": "js/torre-pisa.js",
+   "linea": 6,
+   "regla": "funcion-larga",
+   "gravedad": "baja",
+   "msg": "La función iniciar tiene 382 líneas (límite 80)."
+  },
+  {
+   "archivo": "js/torre-relato.js",
+   "linea": 1,
+   "regla": "funcion-larga",
+   "gravedad": "baja",
+   "msg": "La función (anónima) tiene 373 líneas (límite 80)."
+  },
+  {
+   "archivo": "js/trazos-italia.js",
+   "linea": 1,
+   "regla": "funcion-larga",
+   "gravedad": "baja",
+   "msg": "La función (anónima) tiene 113 líneas (límite 80)."
+  },
+  {
+   "archivo": "js/trazos-italia.js",
+   "linea": 4,
+   "regla": "funcion-larga",
+   "gravedad": "baja",
+   "msg": "La función (anónima) tiene 83 líneas (límite 80)."
+  },
+  {
+   "archivo": "js/venecia-liquida.js",
+   "linea": 1,
+   "regla": "funcion-larga",
+   "gravedad": "baja",
+   "msg": "La función (anónima) tiene 84 líneas (límite 80)."
+  }
+ ],
+ "sensibles": []
+}

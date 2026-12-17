@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-05T19:50:55.002Z",
+  "results": [
+    {
+      "name": "Cielo y recortes WebP locales con alfa real",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Portada completa y sin overflow 320",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Portada completa y sin overflow 390",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Portada completa y sin overflow 768",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Portada completa y sin overflow 1440",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Capas con desplazamientos distintos, scroll y reposo sin bucle",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Sin JavaScript: escena completa y textos conservados",
+      "status": "APROBADO"
+    },
+    {
+      "name": "Si falla el recorte se conserva una fotografía",
+      "status": "APROBADO"
+    }
+  ]
+}

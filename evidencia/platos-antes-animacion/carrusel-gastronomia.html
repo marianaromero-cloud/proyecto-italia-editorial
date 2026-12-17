@@ -1,0 +1,55 @@
+    <section class="py-5 food-section" id="platos">
+      <div class="container">
+        <span class="accent-line accent-line--green" aria-hidden="true"></span>
+        <p class="food-kicker">¿Qué se come en cada región?</p>
+        <div class="food-heading">
+          <h2>Platos destacados</h2>
+          <div>
+            <p>Algunos clásicos que representan la cocina italiana en el mundo.</p>
+            <p>Un recorrido rápido por los sabores del norte, el centro, el sur y las islas.</p>
+          </div>
+        </div>
+        <div id="platosCarousel" class="carousel slide food-carousel" role="region" aria-roledescription="carrusel" aria-label="Platos de Italia" data-bs-interval="false" tabindex="0">
+          <div class="carousel-indicators food-carousel__tabs" role="group" aria-label="Elegir un plato">
+            <button type="button" data-bs-target="#platosCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Ver Risotto">Risotto</button>
+            <button type="button" data-bs-target="#platosCarousel" data-bs-slide-to="1" aria-label="Ver Lasagna">Lasagna</button>
+            <button type="button" data-bs-target="#platosCarousel" data-bs-slide-to="2" aria-label="Ver Pizza napolitana">Pizza napolitana</button>
+            <button type="button" data-bs-target="#platosCarousel" data-bs-slide-to="3" aria-label="Ver Arancini">Arancini</button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active" role="group" aria-roledescription="diapositiva" aria-label="1 de 4">
+              <div class="dish-slide">
+                <div class="dish-visual dish-visual--risotto" role="img" aria-label="Plato de risotto cremoso"></div>
+                <div class="dish-copy"><span class="dish-number" aria-hidden="true">01</span><h3>Risotto</h3><p>Arroz cremoso típico del norte, con caldo y ingredientes locales.</p><div class="dish-region"><h4>Norte</h4><p>Risottos, polenta y sabores de montaña y valle.</p></div></div>
+              </div>
+            </div>
+            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="2 de 4">
+              <div class="dish-slide">
+                <div class="dish-visual dish-visual--lasagna" role="img" aria-label="Porción de lasagna con salsa y queso gratinado"></div>
+                <div class="dish-copy"><span class="dish-number" aria-hidden="true">02</span><h3>Lasagna</h3><p>Capas de pasta, salsa y queso: un clásico de la mesa familiar.</p><div class="dish-region"><h4>Centro</h4><p>Pastas, aceites y recetas de tradición campesina.</p></div></div>
+              </div>
+            </div>
+            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="3 de 4">
+              <div class="dish-slide">
+                <div class="dish-visual dish-visual--pizza" role="img" aria-label="Pizza napolitana con tomate, mozzarella y albahaca"></div>
+                <div class="dish-copy"><span class="dish-number" aria-hidden="true">03</span><h3>Pizza napolitana</h3><p>Masa fina, tomate y mozzarella: el sabor más famoso de Italia.</p><div class="dish-region"><h4>Sur</h4><p>Tomate, mozzarella y una cocina mediterránea intensa.</p></div></div>
+              </div>
+            </div>
+            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="4 de 4">
+              <div class="dish-slide">
+                <div class="dish-visual dish-visual--arancini" role="img" aria-label="Arancini dorados con relleno de arroz visible"></div>
+                <div class="dish-copy"><span class="dish-number" aria-hidden="true">04</span><h3>Arancini</h3><p>Croquetas de arroz rellenas, típicas de Sicilia.</p><div class="dish-region"><h4>Islas</h4><p>Influencias del mar, dulces y productos locales únicos.</p></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="food-carousel__controls">
+            <output class="food-carousel__count" aria-live="polite" aria-atomic="true">01 / 04</output>
+            <div class="food-carousel__arrows">
+              <button type="button" class="dish-arrow" data-bs-target="#platosCarousel" data-bs-slide="prev" aria-label="Plato anterior"><span aria-hidden="true">←</span></button>
+              <button type="button" class="dish-arrow" data-bs-target="#platosCarousel" data-bs-slide="next" aria-label="Plato siguiente"><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+

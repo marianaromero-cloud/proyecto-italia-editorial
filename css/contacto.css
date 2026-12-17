@@ -1,0 +1,172 @@
+.contacto {
+  padding-block: clamp(3rem, 8vw, 7rem);
+  scroll-margin-top: 4rem;
+}
+
+.contacto-panel {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.contacto-portada {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 16rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border-top: 5px solid transparent;
+  border-image: linear-gradient(90deg, var(--green) 33.33%, var(--paper) 33.33% 66.66%, var(--red) 66.66%) 1;
+  background: linear-gradient(180deg, rgb(7 34 26 / 12%), #07221a 94%),
+    url("../imgs/florencia-640.webp") center 40% / cover;
+  background-color: var(--green-dark);
+  color: #fffdf5;
+}
+
+.contacto-portada h2 {
+  margin: 0 0 0.55rem;
+  color: inherit;
+  font-size: clamp(2.65rem, 6vw, 4.5rem);
+  line-height: 1;
+}
+
+.contacto-portada p {
+  max-width: 27ch;
+  margin: 0;
+  color: inherit;
+}
+
+.contacto-cuerpo {
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.contacto-requisitos {
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.contacto-formulario .form-label {
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.contacto-formulario .form-control {
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #858c80;
+  border-radius: 0.25rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.contacto-formulario .form-control:focus {
+  border-color: var(--green);
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.contacto-formulario .form-control:user-invalid {
+  border-color: var(--red);
+}
+
+.contacto-formulario .form-text {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.contacto-formulario .btn {
+  min-height: 44px;
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: #fffdf5;
+}
+
+.contacto-formulario .btn:hover {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.contacto-formulario .btn:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 3px;
+}
+
+#contacto-estado {
+  margin: 0;
+}
+
+#contacto-estado:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 992px) {
+  .contacto-panel {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.contacto-resultado {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(1.5rem, 6vw, 3rem);
+  border: 1px solid var(--line);
+  border-top: 6px solid transparent;
+  border-image: linear-gradient(to right, var(--green) 33.33%, var(--paper) 33.33% 66.66%, var(--red) 66.66%) 1;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+}
+
+.contacto-resultado::backdrop {
+  background: rgb(23 34 29 / 70%);
+}
+
+.contacto-resultado h2 {
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+.contacto-resultado-icono {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1.25rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.contacto-resultado[data-tipo="exito"] .contacto-resultado-icono {
+  color: var(--green-dark);
+}
+
+.contacto-resultado[data-tipo="error"] .contacto-resultado-icono {
+  color: var(--red);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contacto-resultado[open][data-tipo="exito"] .contacto-resultado-icono {
+    animation: contacto-sello 500ms ease-out both;
+  }
+
+  .contacto-resultado[open][data-tipo="error"] .contacto-resultado-icono {
+    animation: contacto-aviso 450ms ease-in-out both;
+  }
+}
+
+@keyframes contacto-sello {
+  from { opacity: 0; transform: translateY(-0.6rem) scale(1.28) rotate(-15deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes contacto-aviso {
+  25% { transform: rotate(-12deg); }
+  55% { transform: rotate(9deg); }
+  80% { transform: rotate(-5deg); }
+}
