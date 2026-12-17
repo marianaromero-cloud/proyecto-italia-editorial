@@ -1,38 +1,53 @@
-# Italia · edición editorial
+# 🇮🇹 Descubriendo Italia
 
-Abrir `index.html` con un servidor estático (por ejemplo, Live Server si ya está disponible). Las cuatro páginas, fotos, fuentes, Bootstrap y geografía están locales. No requiere npm ni compilación para usarlo.
+**Un recorrido editorial e interactivo por la historia, las ciudades, la gastronomía y la cultura italiana.**
 
-Desde esta carpeta, con el Python existente de esta máquina:
+[Ver sitio web publicado en Netlify](https://descubriendo-italia.netlify.app/)
 
-```powershell
-& 'C:\Users\Diego\AppData\Local\Programs\Python\Python313\python.exe' -m http.server 8767 --bind 127.0.0.1
-```
+## Sobre el proyecto
 
-Abrir `http://127.0.0.1:8767/`.
+Descubriendo Italia es un sitio web responsive desarrollado para Composición Digital. Su propuesta combina diseño editorial, fotografía, narrativa visual y recursos interactivos para explorar la identidad italiana. La estética utiliza una paleta inspirada en la bandera de Italia, fondos cálidos y una combinación de Bodoni Moda y Montserrat.
 
-## Archivos
+## Recorrido por el sitio
 
-- `index.html`: Historia.
-- `html/pagina1.html`: Ciudades.
-- `html/pagina2.html`: Gastronomía.
-- `html/pagina3.html`: Cultura.
-- `css/editorial.css`: estilo, responsive y movimiento reducido.
-- `css/heroes.css`: composiciones diferentes para Historia, Ciudades, Gastronomía y Cultura.
-- `js/torre-pisa.js`, `css/pisa.css` y `vendor/zdog-1.1.3.min.js`: ilustración aportada por el usuario, integrada en Cultura. Se inicializa al acercarse a la sección; sin JS se muestra `imgs/torre-pisa.svg`.
-- `js/editorial.js`: menú, progreso, revelado y movimiento de imagen.
-- `js/mapa-editorial.js`: datos originales e interacciones del mapa.
-- `js/mapa-interaccion.js`: fuente de las interacciones; no se carga directamente.
-- `js/galeria-ciudades.js`: miniaturas, navegación de fotografías por zona/ciudad y profundidad con movimiento reducido.
-- `js/gastronomia.js` y `css/gastronomia.css`: carrusel de platos de Gastronomía, sin autoplay. El mapa permanece solo en Ciudades.
-- `vendor/`: Bootstrap 5.3.3 y jsVectorMap 1.2.0 locales.
-- `evidencia/`: pruebas, capturas, herramientas auxiliares e informe.
+### 01 · Historia
 
-## Cambios posteriores
+Un viaje a través del tiempo que presenta el legado histórico de Italia, con una portada inmersiva inspirada en la antigua Roma.
 
-Las páginas pueden editarse directamente. `evidencia/preparar-editorial.py` reconstruye las cuatro páginas desde el proyecto original y sobrescribe ediciones manuales en esta copia: usarlo solo para repetir la transformación inicial. También combina los datos originales y `js/mapa-interaccion.js` en `js/mapa-editorial.js`.
+![Portada de Historia: Italia a través del tiempo](capturas/historia.jpeg)
 
-Después de agregar componentes o clases de Bootstrap, ejecutar `node evidencia/optimizar-bootstrap.cjs` para regenerar `vendor/bootstrap-site.min.css`. El original completo permanece en `vendor/bootstrap.min.css`. Este paso usa lightningcss ya existente en Factory; no instala dependencias. Para independizar la edición de Factory puede enlazarse directamente al CSS completo conservado.
+### 02 · Ciudades
 
-`node evidencia/probar-editorial.cjs` usa Playwright y axe ya existentes en Factory y Microsoft Edge instalado, crea un servidor efímero, ejecuta los casos y lo cierra. El informe está en `evidencia/pruebas-editorial.json`.
+Un recorrido por las distintas identidades urbanas del país, acompañado de fotografías, galerías y un mapa interactivo.
 
-Las fotografías nuevas y el recurso culinario generado están documentados en `RECURSOS.md`. No se desplegó ni publicó esta versión.
+![Portada de Ciudades: Un país, muchas ciudades](capturas/ciudades.jpeg)
+
+### 03 · Gastronomía
+
+Una exploración de los sabores regionales, sus ingredientes y tradiciones, con una presentación visual de platos italianos y un carrusel interactivo.
+
+![Portada de Gastronomía: Sabores de Italia](capturas/gastronomia.jpeg)
+
+### 04 · Cultura
+
+Una mirada al arte, las tradiciones y la vida cotidiana italiana, con recursos visuales e ilustraciones interactivas.
+
+![Portada de Cultura: Vivir a la italiana](capturas/cultura.jpeg)
+
+## Tecnologías y recursos
+
+- HTML5, CSS3 y JavaScript.
+- Bootstrap 5.3.3 y jsVectorMap 1.2.0.
+- Diseño responsive, animaciones y soporte para movimiento reducido.
+- Tipografías y recursos gráficos locales.
+- Publicación en Netlify.
+
+## Estructura y ejecución local
+
+`index.html` contiene Historia; `html/pagina1.html`, Ciudades; `html/pagina2.html`, Gastronomía; y `html/pagina3.html`, Cultura. Los estilos, scripts, imágenes, fuentes y bibliotecas se organizan en `css/`, `js/`, `imgs/`, `fuentes/` y `vendor/`. Las pruebas y documentación técnica se encuentran en `evidencia/` y `RECURSOS.md`.
+
+Para ejecutar el sitio localmente, abrir la carpeta con Live Server o ejecutar `python -m http.server 8767` y visitar `http://localhost:8767/`. No requiere npm ni compilación para visualizarse.
+
+## Autora
+
+**Mariana Romero** · Composición Digital · Comisión DGN5BV
